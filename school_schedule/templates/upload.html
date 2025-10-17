@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Загрузка Excel: {{ title }}</h2>
+
+<form method="post" enctype="multipart/form-data" class="mb-3">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ form.file.label_tag }}
+        {{ form.file }}
+    </div>
+    <button type="submit" class="btn btn-primary">Загрузить</button>
+</form>
+
+<a href="{% url 'schedule:lesson_schedule' %}" class="btn btn-secondary">Назад</a>
+{% endblock %}
